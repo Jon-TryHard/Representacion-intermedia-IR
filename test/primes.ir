@@ -1,0 +1,122 @@
+# Globals
+DATAS __str_1, 80, 114, 105, 109, 111, 115, 32, 104, 97, 115, 116, 97, 58, 32
+DATAS __str_2, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45
+DATAS __str_3, 67, 97, 110, 116, 105, 100, 97, 100, 32, 100, 101, 32, 112, 114, 105, 109, 111, 115, 58
+DATAS __str_4, 83, 117, 109, 97, 32, 100, 101, 32, 112, 114, 105, 109, 111, 115, 58
+
+function is_prime(n:integer) -> boolean
+  ALLOCI n
+  ALLOCI i
+  LOADI n, R1
+  MOVI 1, R2
+  CMPI <=, R1, R2, R3
+  CBRANCH R3, "'Lthen1'", "'Lend3'"
+  LABEL "'Lthen1'"
+  MOVI 0, R4
+  RET R4
+  LABEL "'Lend3'"
+  LOADI n, R5
+  MOVI 2, R6
+  CMPI ==, R5, R6, R7
+  CBRANCH R7, "'Lthen4'", "'Lend6'"
+  LABEL "'Lthen4'"
+  MOVI 1, R8
+  RET R8
+  LABEL "'Lend6'"
+  LOADI n, R9
+  MOVI 2, R10
+  MODI R9, R10, R11
+  MOVI 0, R12
+  CMPI ==, R11, R12, R13
+  CBRANCH R13, "'Lthen7'", "'Lend9'"
+  LABEL "'Lthen7'"
+  MOVI 0, R14
+  RET R14
+  LABEL "'Lend9'"
+  MOVI 3, R15
+  STOREI R15, i
+  LABEL "'Lfor_test10'"
+  LOADI i, R16
+  LOADI i, R17
+  MULI R16, R17, R18
+  LOADI n, R19
+  CMPI <=, R18, R19, R20
+  CBRANCH R20, "'Lfor_body11'", "'Lfor_end12'"
+  LABEL "'Lfor_body11'"
+  LOADI n, R21
+  LOADI i, R22
+  MODI R21, R22, R23
+  MOVI 0, R24
+  CMPI ==, R23, R24, R25
+  CBRANCH R25, "'Lthen13'", "'Lend15'"
+  LABEL "'Lthen13'"
+  MOVI 0, R26
+  RET R26
+  LABEL "'Lend15'"
+  LOADI i, R27
+  MOVI 2, R28
+  ADDI R27, R28, R29
+  STOREI R29, i
+  BRANCH "'Lfor_test10'"
+  LABEL "'Lfor_end12'"
+  MOVI 1, R30
+  RET R30
+
+function main() -> integer
+  ALLOCI n
+  MOVI 2, R31
+  STOREI R31, n
+  ALLOCI limit
+  MOVI 100, R32
+  STOREI R32, limit
+  ALLOCI count
+  MOVI 0, R33
+  STOREI R33, count
+  ALLOCI sum
+  MOVI 0, R34
+  STOREI R34, sum
+  ADDR __str_1, R35
+  PRINTI R35
+  LOADI limit, R36
+  PRINTI R36
+  ADDR __str_2, R37
+  PRINTI R37
+  LABEL "'Lwhile_test16'"
+  LOADI n, R38
+  LOADI limit, R39
+  CMPI <=, R38, R39, R40
+  CBRANCH R40, "'Lwhile_body17'", "'Lwhile_end18'"
+  LABEL "'Lwhile_body17'"
+  LOADI n, R41
+  CALL is_prime, R41, R42
+  CBRANCH R42, "'Lthen19'", "'Lend21'"
+  LABEL "'Lthen19'"
+  LOADI n, R43
+  PRINTI R43
+  LOADI count, R44
+  MOVI 1, R45
+  ADDI R44, R45, R46
+  STOREI R46, count
+  LOADI sum, R47
+  LOADI n, R48
+  ADDI R47, R48, R49
+  STOREI R49, sum
+  LABEL "'Lend21'"
+  LOADI n, R50
+  MOVI 1, R51
+  ADDI R50, R51, R52
+  STOREI R52, n
+  BRANCH "'Lwhile_test16'"
+  LABEL "'Lwhile_end18'"
+  ADDR __str_2, R53
+  PRINTI R53
+  ADDR __str_3, R54
+  PRINTI R54
+  LOADI count, R55
+  PRINTI R55
+  ADDR __str_4, R56
+  PRINTI R56
+  LOADI sum, R57
+  PRINTI R57
+  MOVI 0, R58
+  RET R58
